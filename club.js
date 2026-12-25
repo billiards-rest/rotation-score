@@ -6,7 +6,6 @@ window.CLUB = (() => {
   const CFG = { apiKey: "AIzaSyBCGbQ6fdNwbBZPE0kEVzluB_KeXEx8sGw", authDomain: "rest-billiards.firebaseapp.com", projectId: "rest-billiards", storageBucket: "rest-billiards.firebasestorage.app", messagingSenderId: "97108297064", appId: "1:97108297064:web:83c0fdb71bcf1a0063c2dd" };
   const $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem("rotclub." + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("rotclub." + k, JSON.stringify(v)); } catch {} } };
-  const OWNER = "billiards.rest@gmail.com"; /* お店の管理者（お店のアプリと同じ）。実際に守るのは Firestore のルール */
   const COL = { game: "rotGames", member: "rotMembers" };
   let auth, db, role = "", push = () => {}, offs = [], devOff = null, devs = [], me = null;
 
@@ -45,20 +44,22 @@ window.CLUB = (() => {
 
   function login() {
     const back = me;
-    gate(`<p>お店の管理者（${OWNER}）でログインします。</p><button class="main" id="gGoogle">Googleでログイン</button><p class="hint">Googleの画面が開けないときは、パスワードで入れます。Gmailのパスワードではなく、お店のスコアアプリで決めた管理者パスワードです。</p><form id="gForm" style="display:grid;gap:12px"><input type="email" autocomplete="username" value="${OWNER}" hidden><label for="gPw">管理者パスワード<input id="gPw" type="password" autocomplete="current-password"></label><p class="err" id="gErr" role="alert"></p><button id="gGo">パスワードでログイン</button></form><button id="gBack">戻る</button>`, () => {
-      const msg = t => { if ($("gErr")) $("gErr").textContent = t; };
+    gate(`<p>お店の管理者のアカウントでログインします。</p><button class="main" id="gGoogle">Googleでログイン</button><p class="hint">Googleで入れないときは、メールアドレスとパスワードで入れます。パスワードをまだ決めていないときは、アドレスを入れて「パスワードを決める」を押してください。</p><form id="gForm" style="display:grid;gap:12px"><label for="gMail">管理者のメールアドレス<input id="gMail" type="email" autocomplete="username" value="${esc(LS.get("mail"))}"></label><button type="button" id="gSet">パスワードを決める・忘れた</button><label for="gPw">パスワード<input id="gPw" type="password" autocomplete="current-password"></label><p class="err" id="gErr" role="alert"></p><button id="gGo">パスワードでログイン</button></form><button id="gBack">戻る</button>`, () => {
+      const msg = (t, ok) => { const e = $("gErr"); if (e) { e.textContent = t; e.style.color = ok ? "var(--ink)" : ""; } };
+      const mail = () => { const v = $("gMail").value.trim(); if (!v) { msg("メールアドレスを入れてください。"); $("gMail").focus(); return ""; } LS.set("mail", v); return v; };
       const run = async f => {
-        const bs = [$("gGoogle"), $("gGo")]; bs.forEach(b => b.disabled = true); msg("");
+        const bs = [$("gGoogle"), $("gGo"), $("gSet")]; bs.forEach(b => b.disabled = true); msg("");
         try { await f(); }
         catch (e) {
           const c = String(e?.code || "");
-          msg(/popup-closed|cancelled/.test(c) ? "ログインの画面が閉じられました。もう一度押してください。" : /popup-blocked|not-supported|web-storage/.test(c) ? "Googleの画面を開けませんでした。SafariやChromeで直接開くか、パスワードを使ってください。" : /wrong-password|invalid-credential|invalid-login|user-not-found/.test(c) ? "パスワードが違います。まだ決めていないときは、Googleでログインしてください。" : /too-many/.test(c) ? "続けて間違えたので、少し時間をおいてください。" : /network/.test(c) ? "通信を確認してください。" : `ログインできませんでした（${c || "不明"}）。`);
+          msg(/popup-closed|cancelled/.test(c) ? "ログインの画面が閉じられました。もう一度押してください。" : /popup-blocked|not-supported|web-storage/.test(c) ? "Googleの画面を開けませんでした。下の「パスワードを決める」から、パスワードで入ってください。" : /invalid-email/.test(c) ? "メールアドレスの形が正しくありません。" : /wrong-password|invalid-credential|invalid-login|user-not-found/.test(c) ? "メールアドレスかパスワードが違います。まだ決めていないときは「パスワードを決める」を押してください。" : /too-many/.test(c) ? "続けて間違えたので、少し時間をおいてください。" : /network/.test(c) ? "通信を確認してください。" : `ログインできませんでした（${c || "不明"}）。`);
           bs.forEach(b => b.disabled = false);
         }
       };
       $("gBack").onclick = () => role ? gate("") : screen(back);
-      $("gGoogle").onclick = () => run(() => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ login_hint: OWNER, prompt: "select_account" }); return auth.signInWithPopup(p); });
-      $("gForm").onsubmit = e => { e.preventDefault(); if (!$("gPw").value) return msg("パスワードを入れてください。"); run(() => auth.signInWithEmailAndPassword(OWNER, $("gPw").value)); };
+      $("gGoogle").onclick = () => run(() => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); return auth.signInWithPopup(p); });
+      $("gSet").onclick = () => { const a = mail(); if (a) run(async () => { auth.languageCode = "ja"; await auth.sendPasswordResetEmail(a); msg("メールを送りました。メールのリンクから新しいパスワードを決めて、ここに戻って入れてください。届かないときは迷惑メールも見てください。", true); $("gGoogle").disabled = $("gGo").disabled = false; }); };
+      $("gForm").onsubmit = e => { e.preventDefault(); const a = mail(), pw = $("gPw").value; if (!a) return; if (!pw) return msg("パスワードを入れてください。"); run(() => auth.signInWithEmailAndPassword(a, pw)); };
     });
   }
   const hira = t => t.normalize("NFKC").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).trim();
@@ -108,7 +109,8 @@ window.CLUB = (() => {
   function open(r) {
     if (role === r) return gate("");
     close(); role = r; gate(""); adminTab(r === "owner");
-    const fail = e => bar(e.code === "permission-denied" ? "共有の準備がまだ終わっていないか、このアカウントには権限がありません。" : "共有の記録を読み込めませんでした。");
+    /* 管理者かどうかは Firestore のルールが決める。読めなければ管理者ではないので、ログアウトする */
+    const fail = e => r === "owner" && e.code === "permission-denied" ? (bar("このアカウントは管理者ではありません。お店の管理者のアカウントでログインしてください。"), role === "owner" && auth.signOut()) : bar(e.code === "permission-denied" ? "共有の準備がまだ終わっていないか、このアカウントには権限がありません。" : "共有の記録を読み込めませんでした。");
     offs.push(db.collection(COL.game).onSnapshot(q => push(read(q).sort((a, b) => b.at - a.at), null), fail), db.collection(COL.member).onSnapshot(q => push(null, read(q)), fail));
     if (r === "owner") offs.push(db.collection("clubDevices").onSnapshot(q => { devs = q.docs.map(d => ({ ...d.data(), uid: d.id })); admin(); }, fail));
     if (can("rec")) pend().forEach(x => send("game", x));
@@ -122,7 +124,7 @@ window.CLUB = (() => {
     auth.onAuthStateChanged(u => {
       devOff?.(); devOff = null; let last;
       if (!u) { close(); me = null; gate("<p>読み込んでいます…</p>"); return auth.signInAnonymously().catch(() => gate("<p>つながりませんでした。通信を確認して、開き直してください。</p>")); }
-      if (!u.isAnonymous) { if (String(u.email).toLowerCase() === OWNER) return open("owner"); bar("管理者のアカウントではありません。" + OWNER + " でログインしてください。"); return auth.signOut(); }
+      if (!u.isAnonymous) return open("owner");
       devOff = db.collection("clubDevices").doc(u.uid).onSnapshot({ includeMetadataChanges: true }, s => {
         if (!s.exists && s.metadata.fromCache && navigator.onLine) return;
         const k = JSON.stringify(s.exists ? s.data() : null); if (k === last) return; last = k;
