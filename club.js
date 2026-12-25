@@ -113,14 +113,15 @@ window.CLUB = (() => {
     if (!db) return gate("<p>読み込めませんでした。通信を確認して、開き直してください。</p>");
     gate("<p>読み込んでいます…</p>");
     auth.onAuthStateChanged(u => {
-      devOff?.(); devOff = null;
+      devOff?.(); devOff = null; let last;
       if (!u) { close(); me = null; gate("<p>読み込んでいます…</p>"); return auth.signInAnonymously().catch(() => gate("<p>つながりませんでした。通信を確認して、開き直してください。</p>")); }
       if (!u.isAnonymous) return open("owner");
-      devOff = db.collection("clubDevices").doc(u.uid).onSnapshot(s => {
+      devOff = db.collection("clubDevices").doc(u.uid).onSnapshot({ includeMetadataChanges: true }, s => {
+        if (!s.exists && s.metadata.fromCache && navigator.onLine) return;
+        const k = JSON.stringify(s.exists ? s.data() : null); if (k === last) return; last = k;
         me = s.exists ? s.data() : null;
         if (me?.st === "ok") return open(me.role === "rep" ? "rep" : "member");
         if (role) close();
-        if (!s.exists && s.metadata.fromCache) return;
         if (!$("gPw")) screen(me);
       }, () => gate("<p>共有の準備がまだ終わっていません。お店の設定が済むまでお待ちください。</p>"));
     });
