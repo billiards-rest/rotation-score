@@ -33,12 +33,12 @@ window.CLUB = (() => {
 
   /* ---- 画面 ---- */
   const css = document.createElement("style");
-  css.textContent = `#gate{position:fixed;inset:0;z-index:20;background:#6a3df0;overflow:auto;padding:24px 16px;display:grid;place-items:center}#gate>div{background:var(--bg);border-radius:22px;padding:24px;width:min(420px,100%);display:grid;gap:12px}#gate h2,#gate p{margin:0}#gate .st{background:#ffe75a;color:#1a1400;border-radius:12px;padding:12px 14px;font-weight:700}
+  css.textContent = `#note b::before{content:"";display:inline-block;width:32px;height:32px;margin-right:8px;border-radius:8px;vertical-align:-9px;background:url(icon-192.png) center/cover}#gate .lg{display:flex;align-items:center;gap:14px}#gate .lg img{width:72px;height:72px;border-radius:16px}#gate .lg h2{font-size:19px;white-space:nowrap}#gate .lg small{display:block;font-size:15px;font-weight:700}#gate{position:fixed;inset:0;z-index:20;background:#6a3df0;overflow:auto;padding:24px 16px;display:grid;place-items:center}#gate>div{background:var(--bg);border-radius:22px;padding:24px;width:min(420px,100%);display:grid;gap:12px}#gate h2,#gate p{margin:0}#gate .st{background:#ffe75a;color:#1a1400;border-radius:12px;padding:12px 14px;font-weight:700}
 #cbar{position:fixed;inset:auto 12px 12px;z-index:30;background:#20134a;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:space-between}
 #club{max-width:760px;padding-bottom:40px}#club .d{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}#club .d b{font-size:19px}#club .d small{font-size:15px;color:var(--sub)}#club .d div{display:flex;gap:6px;flex-wrap:wrap}#club .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;background:var(--soft);margin-left:6px}#club .wait{background:#ffe75a;color:#1a1400}`;
   document.head.append(css);
   function bar(t) { $("cbar")?.remove(); const b = document.createElement("div"); b.id = "cbar"; b.setAttribute("role", "alert"); b.innerHTML = `<span>${esc(t)}</span><button>閉じる</button>`; b.lastChild.onclick = () => b.remove(); document.body.append(b); }
-  function gate(html, wire) { let g = $("gate"); if (!html) { g?.remove(); return; } if (!g) { g = document.createElement("div"); g.id = "gate"; document.body.append(g); } g.innerHTML = `<div><h2>ローテーション スコア</h2>${html}</div>`; wire?.(g); }
+  function gate(html, wire) { let g = $("gate"); if (!html) { g?.remove(); return; } if (!g) { g = document.createElement("div"); g.id = "gate"; document.body.append(g); } g.innerHTML = `<div><div class="lg"><img src="icon-192.png" alt=""><h2><small>三重ローテーションクラブ</small>ローテーション スコア</h2></div>${html}</div>`; wire?.(g); }
   const ownerBtn = `<button id="gOwn">お店の管理者はこちら</button>`;
   const wireOwn = () => $("gOwn").onclick = login;
 

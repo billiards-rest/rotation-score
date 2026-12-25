@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="ローテーション">
+<meta name="apple-mobile-web-app-title" content="MRCスコア">
 <meta name="theme-color" content="#6a3df0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
@@ -59,7 +59,7 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{gap:6px}nav
 @media(min-width:560px){#rack{--g:8px}.ball.out em{font-size:16px}}
 @media(min-width:900px){.p{padding:14px 28px}.p .sc,.p .sc.d3{font-size:100px;line-height:.95}.p .left{font-size:20px}.pips{font-size:17px}.pips i{width:17px;height:17px}.row{justify-content:flex-start;gap:28px}.p .rk{font-size:20px;text-align:left}.p .rk b{font-size:44px}.p small{font-size:17px}#sec{font-size:64px}#clk{padding-block:6px 8px;grid-template-columns:165px minmax(0,1fr) auto}#sec{line-height:.95}#sec small{white-space:nowrap}#sec br{display:none}#clk #cb{grid-column:auto;margin:0}#cgo{min-height:60px}#clk.off{grid-template-columns:1fr auto}#table{grid-template-columns:110px minmax(0,1fr) 110px;padding-block:10px 14px}#rack{--g:12px;--d:min(calc((100vw - 240px - 7*var(--g))/8),96px);grid-column:2;grid-row:1}#nx{grid-column:3}}
 </style>
-<header><h1>ローテーション</h1><nav aria-label="画面の切り替え"><button id="goPlay">試合</button><button id="goNew">新規</button><button id="goMem">メンバー</button><button id="goLog">記録</button><button id="goRank">ランキング</button></nav><p id="note"></p></header>
+<header><h1>三重ローテーションクラブ</h1><nav aria-label="画面の切り替え"><button id="goPlay">試合</button><button id="goNew">新規</button><button id="goMem">メンバー</button><button id="goLog">記録</button><button id="goRank">ランキング</button></nav><p id="note"></p></header>
 
 <section id="play">
   <div id="msg" hidden></div>
@@ -119,7 +119,7 @@ article{border-top:2px solid var(--ink);padding:12px 0 16px}article p{margin:2px
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="club.js"></script>
+<script src="club.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
