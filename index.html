@@ -27,7 +27,7 @@ header,section{max-width:1240px;margin:auto;padding:10px 16px}
 </head>
 <body>
 <style>
-header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{gap:6px}nav{display:flex;gap:4px;flex:1 1 auto;justify-content:flex-end}nav button{flex:0 1 auto;padding:6px 14px;white-space:nowrap}@media(max-width:560px){h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav button{flex:1 1 auto;padding:6px 3px;font-size:14px}nav{gap:3px}}h1{font-size:17px;font-weight:900;margin:0 auto 0 0;line-height:1.2}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{gap:6px}nav .n{display:none}nav{display:flex;gap:4px;flex:1 1 auto;justify-content:flex-end}nav button{flex:0 1 auto;padding:6px 14px;white-space:nowrap}@media(max-width:560px){nav:has(#goClub) .w{display:none}nav:has(#goClub) .n{display:inline}h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav button{flex:1 1 auto;padding:6px 3px;font-size:14px}nav{gap:3px}}h1{font-size:17px;font-weight:900;margin:0 auto 0 0;line-height:1.2}
 #note{width:100%;margin:0;font-size:15px;line-height:1.4;color:var(--sub);display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline}#note b{font-size:20px;color:var(--ink)}
 #play{padding:0;max-width:none}
 #board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a b" "c c" "r r"}
@@ -60,7 +60,7 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{gap:6px}nav
 @media(min-width:560px){#rack{--g:8px}.ball.out em{font-size:16px}}
 @media(min-width:900px){.p{padding:14px 28px}.p .sc,.p .sc.d3{font-size:100px;line-height:.95}.p .left{font-size:20px}.pips{font-size:17px}.pips i{width:17px;height:17px}.row{justify-content:flex-start;gap:28px}.p .rk{font-size:20px;text-align:left}.p .rk b{font-size:44px}.p small{font-size:17px}#sec{font-size:64px}#clk{padding-block:6px 8px;grid-template-columns:165px minmax(0,1fr) auto}#sec{line-height:.95}#sec small{white-space:nowrap}#sec br{display:none}#clk #cb{grid-column:auto;margin:0}#cgo{min-height:60px}#clk.off{grid-template-columns:1fr auto}#table{grid-template-columns:110px minmax(0,1fr) 110px;padding-block:10px 14px}#rack{--g:12px;--d:min(calc((100vw - 240px - 7*var(--g))/8),96px);grid-column:2;grid-row:1}#nx{grid-column:3}}
 </style>
-<header><h1>三重ローテーションクラブ</h1><nav aria-label="画面の切り替え"><button id="goPlay">試合</button><button id="goNew">新規</button><button id="goMem">メンバー</button><button id="goLog">記録</button><button id="goRank">ランキング</button></nav><p id="note"></p></header>
+<header><h1>三重ローテーションクラブ</h1><nav aria-label="画面の切り替え"><button id="goPlay">試合</button><button id="goNew">新規</button><button id="goMem">メンバー</button><button id="goLog">記録</button><button id="goRank" aria-label="ランキング"><span class="w">ランキング</span><span class="n">順位</span></button><button id="goConf">設定</button></nav><p id="note"></p></header>
 
 <section id="play">
   <div id="msg" hidden></div>
@@ -77,7 +77,7 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{gap:6px}nav
 <style>
 #stats{max-width:1000px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:8px 32px;padding-bottom:40px}.ops{list-style:none;margin:0;padding:0;max-height:440px;overflow-y:auto}.ops li{display:grid;grid-template-columns:44px 5em minmax(0,1fr) auto;gap:8px;border-top:1px solid var(--line);padding:7px 4px;align-items:baseline;font-size:16px}.ops time{font-size:15px;color:var(--sub)}.ops b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ops .w0{color:color-mix(in srgb,var(--p0) 70%,var(--ink))}.ops .w1{color:color-mix(in srgb,var(--p1) 40%,var(--ink))}.ops .pt{font-size:19px;font-weight:700}.ops small{display:block;font-size:15px;font-weight:400}.ops .rk{display:block;font-weight:900;background:var(--soft);border:0}summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--ink);cursor:pointer}table{border-collapse:collapse;width:100%}th,td{border-top:1px solid var(--line);padding:7px 6px;text-align:center}th:first-child{text-align:left;font-weight:500;color:var(--sub)}thead th{border:0;font-weight:900}.scroll{overflow-x:auto}
 h2{font-size:22px;font-weight:900;margin:14px 0 8px;line-height:1.2}
-#setup,#log,#mem,#rank{max-width:760px;padding-bottom:40px}
+#setup,#log,#mem,#rank,#conf{max-width:760px;padding-bottom:40px}
 fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:900;padding:0;margin-bottom:6px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--rad);background:var(--bg);color:var(--ink);padding:6px 10px;font-size:18px}::placeholder{color:var(--sub);opacity:.6;font-weight:500}
@@ -86,11 +86,11 @@ label{display:block;font-size:15px;color:var(--sub);font-weight:700}
 [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bi)}
 .step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:4px}.step button{padding:0;font-size:22px}.step input{text-align:center;font-size:24px;font-weight:700;padding:0}
 .q4{grid-auto-flow:row;grid-template-columns:1fr 1fr}.q4 [data-m]{grid-column:1/-1}[data-r=by]{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}th small{font-size:14px}.rl{list-style:none;margin:14px 0 0;padding:0}.rl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.rl .no{font-size:34px;font-weight:700;line-height:1;text-align:center;grid-row:span 2}.rl b{font-size:22px;font-weight:900;line-height:1.25}.rl .v{font-size:30px;font-weight:700;line-height:1}.rl small{font-size:15px;color:var(--sub)}.rl i{grid-column:2/-1;height:8px;border-radius:4px;background:var(--blue)}.rl li:first-child .no{background:var(--hit);color:#1a1400;border-radius:8px;padding:6px 0}
-[data-t]{padding:6px 2px!important;white-space:nowrap}[data-t=man]{font-size:15px}.pk{width:100%;margin-top:6px;padding:4px}.ml{list-style:none;margin:0;padding:0}.ml li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.ml b{font-size:18px}.ml small{display:block;font-size:15px;color:var(--sub);font-weight:500}#pl{max-height:46vh;overflow:auto;display:grid;gap:6px}#pl button{text-align:left;line-height:1.35}#pl small{display:block;font-weight:500;font-size:15px;color:var(--sub)}.err{color:light-dark(#b3141f,#ff9aa0);font-weight:700;margin:0;font-size:15px}
+[data-t]{padding:6px 2px!important;white-space:nowrap}[data-t=man]{font-size:15px}#cf{display:grid;gap:8px}#cf p{margin:8px 0 0;font-size:19px;font-weight:700}#cf p:first-child{margin-top:0}#cf .box{display:grid;gap:8px;border-top:2px solid var(--line);padding:14px 0 10px}.pk{width:100%;margin-top:6px;padding:4px}.ml{list-style:none;margin:0;padding:0}.ml li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.ml b{font-size:18px}.ml small{display:block;font-size:15px;color:var(--sub);font-weight:500}#pl{max-height:46vh;overflow:auto;display:grid;gap:6px}#pl button{text-align:left;line-height:1.35}#pl small{display:block;font-weight:500;font-size:15px;color:var(--sub)}.err{color:light-dark(#b3141f,#ff9aa0);font-weight:700;margin:0;font-size:15px}
 .hint{font-size:15px;color:var(--sub);margin:6px 0 0}
 #start{width:100%;min-height:58px;font-size:19px}
 article{border-top:2px solid var(--ink);padding:12px 0 16px}article p{margin:2px 0;font-size:16px}article .r{font-size:21px;font-weight:900}article>div{display:flex;gap:8px;margin-top:8px}
-#dlg{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}#dlg>div{background:var(--bg);border-radius:12px;padding:20px;width:min(400px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;display:grid;gap:8px}#dlg p{margin:0 0 6px;font-weight:700;font-size:18px}
+#dlg{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}#dlg>div{background:var(--bg);border-radius:12px;padding:20px;width:min(400px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;display:grid;gap:8px}#dlg .box{display:grid;gap:8px}#dlg p{margin:0 0 6px;font-weight:700;font-size:18px}
 </style>
 <section id="setup" hidden>
   <h2>新しい試合</h2>
@@ -114,12 +114,13 @@ article{border-top:2px solid var(--ink);padding:12px 0 16px}article p{margin:2px
 <section id="log" hidden></section>
 <section id="mem" hidden></section>
 <section id="rank" hidden></section>
+<section id="conf" hidden><h2>設定</h2><div id="cf"></div><p class="hint">変えるとすぐに保存され、この端末の次のショットから使われます。設定は端末ごとです。</p></section>
 <div id="dlg" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="club.js?v=7"></script>
+<script src="club.js?v=8"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -168,7 +169,7 @@ const sample=()=>({sample:true,at:Date.now(),n:['鈴木 太郎','佐藤 花子']
 const C=window.CLUB,can=k=>!C||C.can(k);
 let m=load('match',null)||sample(),S,hist=C?[]:load('hist',[]),cfg=load('cfg',{mode:'total',n:['',''],set:[61,61],total:[120,120],r:[5,5],first:0,brk:'win'});
 
-const go=v=>{for(const x of['play','setup','log','mem','rank'])$(x).hidden=x!==v;for(const[b,x]of[['goPlay','play'],['goNew','setup'],['goMem','mem'],['goLog','log'],['goRank','rank']])$(b).setAttribute('aria-pressed',x===v);v==='rank'&&rank();v==='mem'&&mems();$('note').hidden=v!=='play';v==='setup'&&form();v==='log'&&logs();v!=='play'&&end&&stop();scrollTo(0,0)};
+const go=v=>{for(const x of['play','setup','log','mem','rank','conf'])$(x).hidden=x!==v;for(const[b,x]of[['goPlay','play'],['goNew','setup'],['goMem','mem'],['goLog','log'],['goRank','rank'],['goConf','conf']])$(b).setAttribute('aria-pressed',x===v);v==='rank'&&rank();v==='conf'&&confForm();v==='mem'&&mems();$('note').hidden=v!=='play';v==='setup'&&form();v==='log'&&logs();v!=='play'&&end&&stop();scrollTo(0,0)};
 function ask(t,opts){const d=$('dlg');d.innerHTML=`<div role="dialog" aria-modal="true"><p>${esc(t)}</p>${opts.map((o,i)=>`<button data-i="${i}" ${o[2]?'class="main"':''}>${esc(o[0])}</button>`).join('')}</div>`;d.hidden=false;d.onchange=d.oninput=null;d.onclick=e=>{const b=e.target.closest('button');if(b||e.target===d){d.hidden=true;b&&opts[b.dataset.i][1]?.()}};d.querySelector('button').focus()}
 addEventListener('focusin',e=>{e.target.inputMode==='numeric'&&e.target.select()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)$('dlg').click()});
@@ -211,16 +212,23 @@ setInterval(()=>end&&tick(),100);
 $('cgo').onclick=()=>end?stop():run();$('crs').onclick=()=>reset();
 $('cex').onclick=()=>{const up=!rem();extend();up?run():tick()};
 $('cno').onclick=()=>{m.ext[ek()]--;m.xl?.splice(m.xl.findLastIndex(x=>x.x.startsWith('エクステンション')),1);draw();save('match',m);ex=0;end=left=0;try{speechSynthesis.cancel()}catch{}tick()};
+/* 設定の中身。試合中の「設定」（小窓）と「設定」タブの両方で使う */
+function clockForm(box,wrap,close){
+  const u=k=>k==='cnt'?1:5,pre=(k,a,t)=>`<div class="seg">${a.map(v=>`<button data-w="${k},${v}" aria-pressed="${ck[k]===v}">${v}${t}</button>`).join('')}</div>`;
+  const st=(k,l,h='')=>`<label for="${box.id}_${k}">${l}</label><div class="step"><button data-c="${k},-${u(k)}" aria-label="${l}を減らす">−</button><input id="${box.id}_${k}" data-k="${k}" inputmode="numeric" value="${ck[k]}"><button data-c="${k},${u(k)}" aria-label="${l}を増やす">＋</button></div>${h}`;
+  const on=(a,b,v)=>`<div class="seg"><button data-o="1" aria-pressed="${v}">${a}</button><button data-o="0" aria-pressed="${!v}">${b}</button></div>`;
+  const show=()=>{box.innerHTML=wrap(`<div class="box"><p>ショットクロック</p>${on('使う','使わない',ck.on)}${ck.on?st('sec','1ショットの時間（秒）',pre('sec',[30,40,45,60],'秒'))+st('call','経過コール（秒、0でなし）')+`<button data-n aria-pressed="${ck.snd}">音声コール ${ck.snd?'あり':'なし'}</button>`:''}</div>${ck.on?`<div class="box"><p>エクステンション</p>${st('cnt','1人あたりの回数（0でなし）',pre('cnt',[0,1,2,3],'回'))}${ck.cnt?`<div class="seg"><button data-p="rack" aria-pressed="${ck.per==='rack'}">1ラックごと</button><button data-p="match" aria-pressed="${ck.per==='match'}">1試合を通して</button></div>${st('ext','1回の時間（秒）',pre('ext',[20,30,40,60],'秒'))}`:''}</div>`:''}`)};
+  const keep=()=>{save('clock',ck);show();if(!close){draw();reset()}};
+  const set=(k,v)=>{ck[k]=Math.min(k==='cnt'?20:300,Math.max(k==='cnt'||k==='call'?0:5,Math.round(v)||0));keep()};
+  show();
+  box.onchange=e=>e.target.dataset.k&&set(e.target.dataset.k,+e.target.value.normalize('NFKC'));
+  box.onclick=e=>{if(close&&e.target===box)return close();const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+    if('x'in q)close();else if(q.o){ck.on=q.o==='1';keep()}else if('n'in q){ck.snd=!ck.snd;keep()}else if(q.p){ck.per=q.p;keep()}else if(q.w){const[k,v]=q.w.split(',');set(k,+v)}else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
+}
+const confForm=()=>clockForm($('cf'),h=>h);
 function clockSet(){
-  if(end)stop();const d=$('dlg'),old=ck.sec;
-  const u=k=>k==='cnt'?1:5,st=(k,l,h)=>`<label for="c_${k}">${l}</label><div class="step"><button data-c="${k},-${u(k)}" aria-label="${l}を減らす">−</button><input id="c_${k}" inputmode="numeric" value="${ck[k]}"><button data-c="${k},${u(k)}" aria-label="${l}を増やす">＋</button></div>${h}`;
-  const show=()=>{d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="ショットクロックの設定"><p>ショットクロック</p><div class="seg"><button data-o="1" aria-pressed="${ck.on}">使う</button><button data-o="0" aria-pressed="${!ck.on}">使わない</button></div>${ck.on?st('sec','1ショットの時間（秒）',`<div class="seg">${[30,40,45,60].map(v=>`<button data-v="${v}" aria-pressed="${ck.sec===v}">${v}秒</button>`).join('')}</div>`)+st('call','経過コール（秒、0でなし）','')+st('ext','エクステンションの時間（秒）',`<div class="seg">${[20,30,40,60].map(v=>`<button data-w="${v}" aria-pressed="${ck.ext===v}">${v}秒</button>`).join('')}</div>`)+st('cnt','エクステンションの回数（1人あたり）',`<div class="seg"><button data-p="rack" aria-pressed="${ck.per==='rack'}">1ラックごと</button><button data-p="match" aria-pressed="${ck.per==='match'}">1試合を通して</button></div>`)+`<button data-n aria-pressed="${ck.snd}">音声コール ${ck.snd?'あり':'なし'}</button>`:''}<button class="main" data-x>決定</button></div>`};
-  const set=(k,v)=>{ck[k]=Math.min(k==='cnt'?20:300,Math.max(k==='cnt'||k==='call'?0:5,Math.round(v)||0));save('clock',ck);show()};
-  const close=()=>{d.hidden=true;d.onchange=null;draw();ck.sec!==old?reset():tick()};
-  show();d.hidden=false;d.oninput=null;
-  d.onchange=e=>set(e.target.id.slice(2),+e.target.value.normalize('NFKC'));
-  d.onclick=e=>{if(e.target===d)return close();const b=e.target.closest('button');if(!b)return;const q=b.dataset;
-    if('x'in q)close();else if(q.o){ck.on=q.o==='1';save('clock',ck);show()}else if('n'in q){ck.snd=!ck.snd;save('clock',ck);show()}else if(q.p){ck.per=q.p;save('clock',ck);show()}else if(q.w)set('ext',+q.w);else if(q.v)set('sec',+q.v);else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
+  if(end)stop();const d=$('dlg'),old=ck.sec;d.oninput=null;d.hidden=false;
+  clockForm(d,h=>`<div role="dialog" aria-modal="true" aria-label="ショットクロックの設定">${h}<button class="main" data-x>決定</button></div>`,()=>{d.hidden=true;d.onchange=null;draw();ck.sec!==old?reset():tick();$('setup').hidden||form()});
 }
 $('cset').onclick=$('cset2').onclick=clockSet;
 
@@ -327,7 +335,7 @@ function rank(){
 }
 $('rank').onclick=e=>{const b=e.target.closest('button');if(!b)return;rk[b.parentNode.dataset.r]=b.dataset.v;save('rank',rk);rank()};
 $('goRank').onclick=()=>go('rank');
-$('goMem').onclick=()=>go('mem');
+$('goMem').onclick=()=>go('mem');$('goConf').onclick=()=>go('conf');
 
 /* 記録 */
 function logs(){$('log').innerHTML='<h2>試合の記録</h2>'+(hist.length?hist.map((h,i)=>{const s=calc(h),n=names(h.n);return `<article><p>${day(h.at)}　${h.mode==='set'?h.t.join('・')+'点':'通算 '+h.t.join('・')+'点'}</p><p class="r num">${esc(n[0])} ${(h.mode==='set'?s.racks:s.score).join(' - ')} ${esc(n[1])}</p><p class="num">${esc(n[0])}：平均 ${avg(s,0)}、最多連続 ${s.hi[0]}点<br>${esc(n[1])}：平均 ${avg(s,1)}、最多連続 ${s.hi[1]}点</p>${[0,1].filter(p=>s.A[p]+s.B[p]).map(p=>`<p class="num">${esc(n[p])}：Aハイラン ${s.A[p]}回、Bハイラン ${s.B[p]}回</p>`).join('')}<details><summary>操作履歴を見る</summary>${ops(h,s)}</details><div><button data-c="${i}">結果をコピー</button>${can('del')?`<button data-d="${h.id??h.at}">削除</button>`:''}</div></article>`}).join(''):'<p>まだ記録がありません。試合が終わって「記録して終了」を押すと、ここに並びます。</p>')}

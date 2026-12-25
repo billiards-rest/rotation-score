@@ -97,7 +97,7 @@ window.CLUB = (() => {
       const b = document.createElement("button"); b.id = "goClub"; b.textContent = "承認"; document.querySelector("nav").append(b);
       const s = document.createElement("section"); s.id = "club"; s.hidden = true; document.querySelector("#rank").after(s);
       const show = v => { s.hidden = !v; b.setAttribute("aria-pressed", v); };
-      b.onclick = () => { for (const x of ["play", "setup", "log", "mem", "rank"]) $(x).hidden = true; document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", false)); $("note").hidden = true; show(true); scrollTo(0, 0); };
+      b.onclick = () => { for (const x of ["play", "setup", "log", "mem", "rank", "conf"]) $(x).hidden = true; document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", false)); $("note").hidden = true; show(true); scrollTo(0, 0); };
       document.querySelector("nav").addEventListener("click", e => { const t = e.target.closest("button"); if (t && t !== b) show(false); });
       s.addEventListener("click", e => { const a = e.target.dataset.a, u = e.target.closest("[data-u]")?.dataset.u; if (!a || !u) return; const r = db.collection("clubDevices").doc(u);
         (a === "rm" ? r.delete() : r.update(a === "ng" ? { st: "ng", role: "member" } : { st: "ok", role: a })).catch(() => bar("変更できませんでした。通信を確認してください。")); });
