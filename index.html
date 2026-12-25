@@ -85,8 +85,8 @@ label{display:block;font-size:15px;color:var(--sub);font-weight:700}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.seg button{padding:6px 4px;line-height:1.3}.seg small{display:block;font-weight:500;font-size:13px}
 [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bi)}
 .step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:4px}.step button{padding:0;font-size:22px}.step input{text-align:center;font-size:24px;font-weight:700;padding:0}
-.q4{grid-auto-flow:row;grid-template-columns:1fr 1fr}[data-r=by]{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}th small{font-size:14px}.rl{list-style:none;margin:14px 0 0;padding:0}.rl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.rl .no{font-size:34px;font-weight:700;line-height:1;text-align:center;grid-row:span 2}.rl b{font-size:22px;font-weight:900;line-height:1.25}.rl .v{font-size:30px;font-weight:700;line-height:1}.rl small{font-size:15px;color:var(--sub)}.rl i{grid-column:2/-1;height:8px;border-radius:4px;background:var(--blue)}.rl li:first-child .no{background:var(--hit);color:#1a1400;border-radius:8px;padding:6px 0}
-.pk{width:100%;margin-top:6px;padding:4px}.ml{list-style:none;margin:0;padding:0}.ml li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.ml b{font-size:18px}.ml small{display:block;font-size:15px;color:var(--sub);font-weight:500}#pl{max-height:46vh;overflow:auto;display:grid;gap:6px}#pl button{text-align:left;line-height:1.35}#pl small{display:block;font-weight:500;font-size:15px;color:var(--sub)}.err{color:light-dark(#b3141f,#ff9aa0);font-weight:700;margin:0;font-size:15px}
+.q4{grid-auto-flow:row;grid-template-columns:1fr 1fr}.q4 [data-m]{grid-column:1/-1}[data-r=by]{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}th small{font-size:14px}.rl{list-style:none;margin:14px 0 0;padding:0}.rl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.rl .no{font-size:34px;font-weight:700;line-height:1;text-align:center;grid-row:span 2}.rl b{font-size:22px;font-weight:900;line-height:1.25}.rl .v{font-size:30px;font-weight:700;line-height:1}.rl small{font-size:15px;color:var(--sub)}.rl i{grid-column:2/-1;height:8px;border-radius:4px;background:var(--blue)}.rl li:first-child .no{background:var(--hit);color:#1a1400;border-radius:8px;padding:6px 0}
+[data-t]{padding:6px 2px!important;white-space:nowrap}[data-t=man]{font-size:15px}.pk{width:100%;margin-top:6px;padding:4px}.ml{list-style:none;margin:0;padding:0}.ml li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.ml b{font-size:18px}.ml small{display:block;font-size:15px;color:var(--sub);font-weight:500}#pl{max-height:46vh;overflow:auto;display:grid;gap:6px}#pl button{text-align:left;line-height:1.35}#pl small{display:block;font-weight:500;font-size:15px;color:var(--sub)}.err{color:light-dark(#b3141f,#ff9aa0);font-weight:700;margin:0;font-size:15px}
 .hint{font-size:15px;color:var(--sub);margin:6px 0 0}
 #start{width:100%;min-height:58px;font-size:19px}
 article{border-top:2px solid var(--ink);padding:12px 0 16px}article p{margin:2px 0;font-size:16px}article .r{font-size:21px;font-weight:900}article>div{display:flex;gap:8px;margin-top:8px}
@@ -100,10 +100,9 @@ article{border-top:2px solid var(--ink);padding:12px 0 16px}article p{margin:2px
     <button class="pk" data-pk="0">メンバーから選ぶ</button><button class="pk" data-pk="1">メンバーから選ぶ</button></div>
     <p class="hint">姓と名の間を空けると、試合中は苗字だけで表示します。</p></fieldset>
   <fieldset><legend>試合形式</legend><div class="seg" data-k="mode"><button data-v="set">ラック先取<small>1ラックごとに勝敗</small></button><button data-v="total">通算の持ち点<small>ラックをまたいで加算</small></button></div></fieldset>
-  <fieldset><legend id="tl"></legend><div class="two">
+  <fieldset><legend id="tl"></legend><div class="two"><div class="seg" id="q0"></div><div class="seg" id="q1"></div></div><div class="two" id="man" style="margin-top:6px">
     <div class="step"><button data-s="t0,-1" aria-label="選手1を1点減らす">−</button><input id="t0" inputmode="numeric" aria-label="選手1の点数"><button data-s="t0,1" aria-label="選手1を1点増やす">＋</button></div>
-    <div class="step"><button data-s="t1,-1" aria-label="選手2を1点減らす">−</button><input id="t1" inputmode="numeric" aria-label="選手2の点数"><button data-s="t1,1" aria-label="選手2を1点増やす">＋</button></div></div>
-    <div class="two" style="margin-top:6px"><div class="seg" id="q0"></div><div class="seg" id="q1"></div></div><p class="hint" id="th"></p></fieldset>
+    <div class="step"><button data-s="t1,-1" aria-label="選手2を1点減らす">−</button><input id="t1" inputmode="numeric" aria-label="選手2の点数"><button data-s="t1,1" aria-label="選手2を1点増やす">＋</button></div></div><p class="hint" id="th"></p></fieldset>
   <fieldset id="rf"><legend>先取ラック数</legend><div class="two">
     <div class="step"><button data-s="r0,-1" aria-label="選手1を1ラック減らす">−</button><input id="r0" inputmode="numeric" aria-label="選手1の先取ラック数"><button data-s="r0,1" aria-label="選手1を1ラック増やす">＋</button></div>
     <div class="step"><button data-s="r1,-1" aria-label="選手2を1ラック減らす">−</button><input id="r1" inputmode="numeric" aria-label="選手2の先取ラック数"><button data-s="r1,1" aria-label="選手2を1ラック増やす">＋</button></div></div></fieldset>
@@ -120,7 +119,7 @@ article{border-top:2px solid var(--ink);padding:12px 0 16px}article p{margin:2px
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="club.js?v=6"></script>
+<script src="club.js?v=7"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -167,7 +166,7 @@ function calc(m){
 const P=(...b)=>b.map(b=>({t:'pot',b})),M={t:'miss'},N={t:'next'};
 const sample=()=>({sample:true,at:Date.now(),n:['鈴木 太郎','佐藤 花子'],mode:'set',t:[61,61],r:[5,5],first:0,brk:'win',ev:[...P(1,2,3),M,...P(4,5),M,...P(6,7,8),M,...P(9,10),M,...P(11,12,13),N,...P(1,2),M,...P(3,4,5,6,7,8,9),M,...P(10),M,...P(11,12),N,...P(1,2,3),M,...P(4,5,6),M,...P(7),{t:'foul'},...P(8)]});
 const C=window.CLUB,can=k=>!C||C.can(k);
-let m=load('match',null)||sample(),S,hist=C?[]:load('hist',[]),cfg=load('cfg',{mode:'set',n:['',''],set:[61,61],total:[120,120],r:[5,5],first:0,brk:'win'});
+let m=load('match',null)||sample(),S,hist=C?[]:load('hist',[]),cfg=load('cfg',{mode:'total',n:['',''],set:[61,61],total:[120,120],r:[5,5],first:0,brk:'win'});
 
 const go=v=>{for(const x of['play','setup','log','mem','rank'])$(x).hidden=x!==v;for(const[b,x]of[['goPlay','play'],['goNew','setup'],['goMem','mem'],['goLog','log'],['goRank','rank']])$(b).setAttribute('aria-pressed',x===v);v==='rank'&&rank();v==='mem'&&mems();$('note').hidden=v!=='play';v==='setup'&&form();v==='log'&&logs();v!=='play'&&end&&stop();scrollTo(0,0)};
 function ask(t,opts){const d=$('dlg');d.innerHTML=`<div role="dialog" aria-modal="true"><p>${esc(t)}</p>${opts.map((o,i)=>`<button data-i="${i}" ${o[2]?'class="main"':''}>${esc(o[0])}</button>`).join('')}</div>`;d.hidden=false;d.onchange=d.oninput=null;d.onclick=e=>{const b=e.target.closest('button');if(b||e.target===d){d.hidden=true;b&&opts[b.dataset.i][1]?.()}};d.querySelector('button').focus()}
@@ -269,10 +268,11 @@ $('msg').onclick=e=>{const b=e.target.closest('button'),a=b?.dataset.a;if(!a)ret
 
 /* 設定 */
 const Q={set:[41,51,61],total:[120,180,240,360]};
+const isMan=p=>!!cfg.man?.[p]||!Q.total.includes(cfg.total[p]);
 function form(){
-  $('n0').value=cfg.n[0];$('n1').value=cfg.n[1];const T=cfg[cfg.mode];[0,1].forEach(p=>{$('t'+p).value=T[p];$('r'+p).value=cfg.r[p];$('q'+p).className='seg'+(cfg.mode==='total'?' q4':'');$('q'+p).innerHTML=Q[cfg.mode].map(v=>`<button data-q="${p},${v}" aria-pressed="${T[p]===v}">${v}</button>`).join('')});
+  $('n0').value=cfg.n[0];$('n1').value=cfg.n[1];const T=cfg[cfg.mode];[0,1].forEach(p=>{$('t'+p).value=T[p];$('r'+p).value=cfg.r[p];$('q'+p).className='seg'+(cfg.mode==='total'?' q4':'');$('q'+p).innerHTML=Q[cfg.mode].map(v=>`<button data-q="${p},${v}" aria-pressed="${T[p]===v}">${v}</button>`).join('')+(cfg.mode==='total'?`<button data-m="${p}" aria-pressed="${isMan(p)}">手入力</button>`:'');$('t'+p).parentNode.style.visibility=cfg.mode==='set'||isMan(p)?'':'hidden'});$('man').hidden=cfg.mode==='total'&&!isMan(0)&&!isMan(1);
   $('rf').hidden=cfg.mode!=='set';$('tl').textContent=cfg.mode==='set'?'1ラックの上がり点（ハンデ）':'上がりまでの持ち点（ハンデ）';
-  $('th').textContent=cfg.mode==='set'?'数字の欄を押すと手打ちできます（1〜120点）。1ラックは全部で120点なので、同じ条件なら過半数の61点が目安です。':'数字の欄を押すと手打ちできます（1〜999点）。15球なくなったら、得点はそのままで次のラックに続きます。';
+  $('th').textContent=cfg.mode==='set'?'数字の欄を押すと手打ちできます（1〜120点）。1ラックは全部で120点なので、同じ条件なら過半数の61点が目安です。':'ほかの点数にするときは「手入力」を押してください（1〜999点）。15球なくなったら、得点はそのままで次のラックに続きます。';
   document.querySelectorAll('[data-k] button').forEach(b=>b.setAttribute('aria-pressed',String(cfg[b.parentNode.dataset.k])===b.dataset.v));
   save('cfg',cfg);
 }
@@ -280,7 +280,8 @@ const put=(id,v)=>{const p=+id[1],max=id[0]==='r'?20:cfg.mode==='set'?120:999;(i
 $('setup').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pk)return pick(+b.dataset.pk);const k=b.parentNode.dataset.k;
   if(k){cfg[k]=k==='first'?+b.dataset.v:b.dataset.v;form()}
   if(b.dataset.s){const[i,d]=b.dataset.s.split(',');put(i,+$(i).value+ +d)}
-  if(b.dataset.q){const[p,v]=b.dataset.q.split(',');put('t'+p,+v)}};
+  if(b.dataset.q){const[p,v]=b.dataset.q.split(',');(cfg.man??=[0,0])[p]=0;put('t'+p,+v)}
+  if(b.dataset.m){const p=+b.dataset.m;(cfg.man??=[0,0])[p]=1;form();$('t'+p).focus()}};
 $('setup').oninput=e=>{if(e.target.id[0]==='n'){const p=+e.target.id[1];cfg.n[p]=e.target.value;(cfg.mid??=[0,0])[p]=0;save('cfg',cfg)}};
 $('setup').onchange=e=>{if(/^[tr]\d/.test(e.target.id))put(e.target.id,+e.target.value.normalize('NFKC'))};
 $('start').onclick=()=>{const f=()=>{m={at:Date.now(),mid:[...(cfg.mid||[0,0])],n:cfg.n.map((n,i)=>n.trim()||'選手'+(i+1)),mode:cfg.mode,t:[...cfg[cfg.mode]],r:[...cfg.r],first:cfg.first,brk:cfg.brk,ev:[]};draw();reset();go('play')};
@@ -296,8 +297,8 @@ $('mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id==='mad
 function edit(x,done,init={}){
   const d=$('dlg'),v={sei:'',mei:'',yomi:'',set:61,total:120,...init,...x},f=(k,l,o='')=>`<label for="f_${k}">${l}<input id="f_${k}" value="${esc(v[k])}" autocomplete="off" ${o}></label>`;
   d.onchange=d.oninput=null;d.hidden=false;
-  d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="メンバー登録"><p>${x?'メンバーを編集':'メンバーを登録'}</p><div class="two">${f('sei','姓','maxlength="10" placeholder="例：鈴木"')}${f('mei','名','maxlength="10" placeholder="例：太郎"')}</div>${f('yomi','よみ（ひらがな）','maxlength="24" placeholder="例：すずき たろう"')}<div class="two">${f('set','1ラックの上がり点','inputmode="numeric"')}${f('total','通算の持ち点','inputmode="numeric"')}</div><div class="seg" role="group" aria-label="通算の持ち点の候補">${Q.total.map(q=>`<button data-t="${q}">${q}点</button>`).join('')}</div><p class="err" id="ferr" role="alert"></p><button class="main" data-x="save">${x?'保存':'登録'}</button>${x?'<button data-x="del">削除</button>':''}<button data-x="no">やめる</button></div>`;
-  d.onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t)return $('f_total').value=t;const a=e.target===d?(e.isTrusted?'':'no'):e.target.closest('button')?.dataset.x;if(!a)return;
+  d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="メンバー登録"><p>${x?'メンバーを編集':'メンバーを登録'}</p><div class="two">${f('sei','姓','maxlength="10" placeholder="例：鈴木"')}${f('mei','名','maxlength="10" placeholder="例：太郎"')}</div>${f('yomi','よみ（ひらがな）','maxlength="24" placeholder="例：すずき たろう"')}<div role="group" aria-label="通算の持ち点"><label>通算の持ち点</label><div class="seg">${Q.total.map(q=>`<button data-t="${q}" aria-pressed="${v.total===q}">${q}</button>`).join('')}<button data-t="man" aria-pressed="${!Q.total.includes(v.total)}">手入力</button></div></div><div id="fman" ${Q.total.includes(v.total)?'hidden':''}>${f('total','持ち点を入力（1〜999点）','inputmode="numeric"')}</div>${f('set','1ラックの上がり点（ラック先取のとき）','inputmode="numeric"')}<p class="err" id="ferr" role="alert"></p><button class="main" data-x="save">${x?'保存':'登録'}</button>${x?'<button data-x="del">削除</button>':''}<button data-x="no">やめる</button></div>`;
+  d.onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){d.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('fman').hidden=t!=='man';t==='man'?$('f_total').focus():$('f_total').value=t;return}const a=e.target===d?(e.isTrusted?'':'no'):e.target.closest('button')?.dataset.x;if(!a)return;
     if(a==='no'){d.hidden=true;return}
     if(a==='del')return ask(`${full(x)}さんをメンバーから削除しますか？試合の記録は残ります。`,[['削除する',()=>{mem_=mem_.filter(y=>y.id!==x.id);C?C.del('member',x):save('members',mem_);done()}],['やめる',null,1]]);
     const g=k=>$('f_'+k).value.trim(),num=(k,max)=>Math.min(max,Math.max(1,Math.round(+g(k).normalize('NFKC'))||v[k])),y={id:x?.id||Date.now(),sei:g('sei'),mei:g('mei'),yomi:g('yomi'),set:num('set',120),total:num('total',999)};
@@ -307,7 +308,7 @@ function edit(x,done,init={}){
   $('f_sei').focus();
 }
 function pick(p){
-  const d=$('dlg'),use=x=>{cfg.n[p]=full(x);(cfg.mid??=[0,0])[p]=x.id;cfg.set[p]=x.set;cfg.total[p]=x.total;d.hidden=true;form()};
+  const d=$('dlg'),use=x=>{cfg.n[p]=full(x);(cfg.mid??=[0,0])[p]=x.id;cfg.set[p]=x.set;cfg.total[p]=x.total;(cfg.man??=[0,0])[p]=0;d.hidden=true;form()};
   d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="メンバーを選ぶ"><p>選手${p+1}を選ぶ</p><input id="pq" placeholder="名前・よみで探す" aria-label="名前・よみで探す" autocomplete="off"><div id="pl"></div>${can('mem')?'<button data-new>＋ 新しく登録して選ぶ</button>':''}<button data-no>やめる</button></div>`;
   const list=()=>{const q=hira($('pq').value),a=sorted().filter(x=>x.id!==cfg.mid?.[1-p]&&hira(full(x)+x.yomi).includes(q));$('pl').innerHTML=a.map(x=>`<button data-id="${x.id}">${esc(full(x))}<small>${esc(x.yomi||'')}　${cfg.mode==='set'?`1ラック ${x.set}点`:`通算 ${x.total}点`}</small></button>`).join('')||`<span class="hint">${mem_.length?'選べるメンバーが見つかりません。':'まだメンバーが登録されていません。'}</span>`};
   list();d.hidden=false;d.onchange=null;d.oninput=list;
