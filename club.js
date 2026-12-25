@@ -6,6 +6,7 @@ window.CLUB = (() => {
   const CFG = { apiKey: "AIzaSyBCGbQ6fdNwbBZPE0kEVzluB_KeXEx8sGw", authDomain: "rest-billiards.firebaseapp.com", projectId: "rest-billiards", storageBucket: "rest-billiards.firebasestorage.app", messagingSenderId: "97108297064", appId: "1:97108297064:web:83c0fdb71bcf1a0063c2dd" };
   const $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem("rotclub." + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("rotclub." + k, JSON.stringify(v)); } catch {} } };
+  const OWNER = "billiards.rest@gmail.com"; /* お店の管理者（お店のアプリと同じ）。実際に守るのは Firestore のルール */
   const COL = { game: "rotGames", member: "rotMembers" };
   let auth, db, role = "", push = () => {}, offs = [], devOff = null, devs = [], me = null;
 
@@ -44,14 +45,20 @@ window.CLUB = (() => {
 
   function login() {
     const back = me;
-    gate(`<p>お店の管理者のメールアドレスとパスワードでログインします。</p><label for="gMail">メールアドレス<input id="gMail" type="email" autocomplete="username"></label><label for="gPw">パスワード<input id="gPw" type="password" autocomplete="current-password"></label><p class="err" id="gErr" role="alert"></p><button class="main" id="gGo">ログイン</button><button id="gBack">戻る</button>`, () => {
-      $("gBack").onclick = () => role ? gate("") : screen(back);
-      $("gGo").onclick = async () => {
-        const b = $("gGo"); if (!$("gMail").value || !$("gPw").value) { $("gErr").textContent = "メールアドレスとパスワードを入れてください。"; return; }
-        b.disabled = true;
-        try { await auth.signInWithEmailAndPassword($("gMail").value.trim(), $("gPw").value); }
-        catch (e) { $("gErr").textContent = /too-many/.test(e.code) ? "続けて間違えたので、少し時間をおいてください。" : /network/.test(e.code) ? "通信を確認してください。" : "メールアドレスかパスワードが違います。"; b.disabled = false; }
+    gate(`<p>お店の管理者（${OWNER}）でログインします。</p><button class="main" id="gGoogle">Googleでログイン</button><p class="hint">Googleの画面が開けないときは、パスワードで入れます。Gmailのパスワードではなく、お店のスコアアプリで決めた管理者パスワードです。</p><form id="gForm" style="display:grid;gap:12px"><input type="email" autocomplete="username" value="${OWNER}" hidden><label for="gPw">管理者パスワード<input id="gPw" type="password" autocomplete="current-password"></label><p class="err" id="gErr" role="alert"></p><button id="gGo">パスワードでログイン</button></form><button id="gBack">戻る</button>`, () => {
+      const msg = t => { if ($("gErr")) $("gErr").textContent = t; };
+      const run = async f => {
+        const bs = [$("gGoogle"), $("gGo")]; bs.forEach(b => b.disabled = true); msg("");
+        try { await f(); }
+        catch (e) {
+          const c = String(e?.code || "");
+          msg(/popup-closed|cancelled/.test(c) ? "ログインの画面が閉じられました。もう一度押してください。" : /popup-blocked|not-supported|web-storage/.test(c) ? "Googleの画面を開けませんでした。SafariやChromeで直接開くか、パスワードを使ってください。" : /wrong-password|invalid-credential|invalid-login|user-not-found/.test(c) ? "パスワードが違います。まだ決めていないときは、Googleでログインしてください。" : /too-many/.test(c) ? "続けて間違えたので、少し時間をおいてください。" : /network/.test(c) ? "通信を確認してください。" : `ログインできませんでした（${c || "不明"}）。`);
+          bs.forEach(b => b.disabled = false);
+        }
       };
+      $("gBack").onclick = () => role ? gate("") : screen(back);
+      $("gGoogle").onclick = () => run(() => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ login_hint: OWNER, prompt: "select_account" }); return auth.signInWithPopup(p); });
+      $("gForm").onsubmit = e => { e.preventDefault(); if (!$("gPw").value) return msg("パスワードを入れてください。"); run(() => auth.signInWithEmailAndPassword(OWNER, $("gPw").value)); };
     });
   }
   const hira = t => t.normalize("NFKC").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).trim();
@@ -115,7 +122,7 @@ window.CLUB = (() => {
     auth.onAuthStateChanged(u => {
       devOff?.(); devOff = null; let last;
       if (!u) { close(); me = null; gate("<p>読み込んでいます…</p>"); return auth.signInAnonymously().catch(() => gate("<p>つながりませんでした。通信を確認して、開き直してください。</p>")); }
-      if (!u.isAnonymous) return open("owner");
+      if (!u.isAnonymous) { if (String(u.email).toLowerCase() === OWNER) return open("owner"); bar("管理者のアカウントではありません。" + OWNER + " でログインしてください。"); return auth.signOut(); }
       devOff = db.collection("clubDevices").doc(u.uid).onSnapshot({ includeMetadataChanges: true }, s => {
         if (!s.exists && s.metadata.fromCache && navigator.onLine) return;
         const k = JSON.stringify(s.exists ? s.data() : null); if (k === last) return; last = k;
