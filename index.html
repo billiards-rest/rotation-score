@@ -177,7 +177,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)$('dlg').cl
 const add=e=>{e.at=Date.now();m.ev.push(e);draw();reset()};
 
 /* ショットクロック：球が全部止まったら「スタート」を押す。球・ミス・ファールを入力すると満タンに戻って待機する */
-let ck={on:true,sec:40,call:30,ext:30,cnt:1,per:'rack',snd:true,...load('clock',{})},left=ck.sec*1000,total=left,end=0,beeped=99,callAt=-1,ex=0,ac,unlocked;
+let ck={on:true,sec:40,call:30,ext:30,cnt:1,per:'rack',snd:true,...load('clock',{})},left=ck.sec*1000,total=left,end=0,callAt=-1,ex=0,ac,unlocked;
 const rem=()=>end?Math.max(0,end-Date.now()):left;
 const beep=(f,d)=>{if(!ck.snd||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
 addEventListener('pointerdown',()=>{try{ac??=new AudioContext();ac.state==='suspended'&&ac.resume();if(!unlocked){unlocked=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch{}});
@@ -186,12 +186,12 @@ const say=(t,f=880,d=.15)=>{if(!ck.snd)return;try{if(!speechSynthesis.getVoices(
 const NUM=['','ワン','ツー','スリー','フォー','ファイブ'];
 function extend(){
   const k=ek(),x=ck.ext*1000,up=!rem();if(!extLeft())return;
-  (m.ext??={})[k]=(m.ext[k]||0)+1;save('match',m);ex=m.ext[k];beeped=99;note(S.turn,`エクステンション${ex}回目`);save('match',m);draw();
+  (m.ext??={})[k]=(m.ext[k]||0)+1;save('match',m);ex=m.ext[k];note(S.turn,`エクステンション${ex}回目`);save('match',m);draw();
   if(up){left=total=x;end=Date.now()+x;callAt=-1}else{total=Math.max(total,rem()+x);end?end+=x:left+=x;if(callAt>0)callAt+=ck.ext}
   say('エクステンション、'+(NUM[ex]||ex),660,.6);
 }
 const stop=()=>{left=rem();end=0;tick()},run=()=>{if(ck.on&&S.st==='play'&&left>0)end=Date.now()+left;tick()};
-function reset(){end=0;left=total=ck.sec*1000;beeped=99;ex=0;callAt=ck.call>0&&ck.call<ck.sec-3?ck.sec-ck.call:-1;tick()}
+function reset(){end=0;left=total=ck.sec*1000;ex=0;callAt=ck.call>0&&ck.call<ck.sec?ck.sec-ck.call:-1;tick()}
 const ek=(p=S.turn)=>(ck.per==='rack'?S.rack:'m')+'-'+p,extLeft=p=>Math.max(0,ck.cnt-(m.ext?.[ek(p)]||0));
 /* ゲージ：1秒1目盛り。残り20秒で黄、10秒で赤（合計90秒を超えるときは1目盛りを数秒にまとめる） */
 let gk='';
@@ -200,7 +200,7 @@ function gauge(n){const T=Math.ceil(total/1000),u=Math.ceil(T/90),c=Math.ceil(T/
 function tick(){
   if(end&&!rem()){left=0;end=0;if(ck.ext&&extLeft())extend();else say('タイムアップ',440,.9)}
   const t=rem(),n=Math.ceil(t/1000),c=$('clk');
-  if(end){if(n===callAt){callAt=-1;say(ck.call+'秒経過')}if(n<beeped&&n<=3&&n>0){beeped=n;say(['','いち','に','さん'][n])}}
+  if(end&&n<=callAt){callAt=-1;say(ck.call+'秒')}
   c.className=!ck.on?'off':!t?'up':n<=10&&n*1000<total?'warn':'';
   $('sec').textContent=!ck.on?'ショットクロックなし':t?n:'時間切れ';if(ck.on&&t&&ex){const b=document.createElement('small');b.innerHTML=`エクステンション<br>${ex}回目`;$('sec').append(b)}
   $('cno').hidden=!ex||!ck.on;
