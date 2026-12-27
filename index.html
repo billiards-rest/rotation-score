@@ -202,7 +202,7 @@ const beep=(f,d)=>{if(!ck.snd||!ac)return;try{const o=ac.createOscillator(),g=ac
    ブラウザは指で触った瞬間にしか音を出せるようにできないので、触るたびに音の準備をやり直す */
 const raw={},buf={};
 const VO=[['f1','女性1'],['f2','女性2'],['f3','女性3'],['m1','男性']];
-const clip=k=>raw[k]??=fetch('voice/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete raw[k]});
+const clip=k=>raw[k]??=fetch('voice/'+k+'.mp3?v=2').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete raw[k]});
 const deco=async n=>{const k=ck.vo+'/'+n;if(buf[k]||!ac)return buf[k];const b=await clip(k);if(b)buf[k]=await new Promise((ok,ng)=>{const p=ac.decodeAudioData(b.slice(0),ok,ng);p?.catch?.(()=>{})});return buf[k]};
 const warm=()=>{for(const k of['s'+ck.call,'e1','e2','e3','e4','e5','up'])if(!/^s/.test(k)||ck.call)deco(k).catch(()=>{})};
 function wake(){
