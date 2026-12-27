@@ -42,7 +42,7 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{gap:6px}nav
 .p .sc{font-size:clamp(84px,28vw,230px);font-weight:700;line-height:.86;display:block;white-space:nowrap}
 .p .sc.d3{letter-spacing:-.05em;font-size:clamp(64px,20.5vw,185px);line-height:1.17}.p .left{font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
 .p .nm em{align-self:flex-start;margin:6px 0 0;font:700 13px/1.5 "BIZ UDPGothic",sans-serif}.p em{font-style:normal;font-size:13px;border:1px solid;border-radius:4px;padding:0 5px;margin-left:8px;white-space:nowrap}.p small{display:block;font-size:15px;min-height:1.35em}
-.pips{display:flex;align-items:center;gap:4px;margin:5px 0 3px;font-size:14px;font-weight:700;min-height:20px;white-space:nowrap}.pips i{width:14px;height:14px;border-radius:50%;background:currentColor}.pips b{font-size:17px;line-height:1}.row{display:block;text-align:right}.p .rk{font-size:14px;font-weight:700}.p .rk b{font-size:21px}
+.pips{display:flex;align-items:center;gap:4px;margin:5px 0 3px;font-size:14px;font-weight:700;min-height:20px;white-space:nowrap}.pips i{width:14px;height:14px;border-radius:50%;background:currentColor}.pips b{font-size:17px;line-height:1}.xt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.xt span{background:var(--soft);border-radius:12px;text-align:center;padding:8px 2px;font-size:15px;line-height:1.3}.xt b{display:block;font-size:21px}.row{display:block;text-align:right}.p .rk{font-size:14px;font-weight:700}.p .rk b{font-size:21px}
 #table{grid-area:r;background:radial-gradient(ellipse 75% 90% at 50% 0,#ffffff2e,#0000),var(--cloth);border-block:10px solid var(--rail);color:#fff;display:grid;grid-template-columns:1fr 1fr;row-gap:12px;padding:12px 6px 18px}
 #info{padding-left:10px;font-weight:700;line-height:1.3;font-size:15px}#info b,#nx b{display:block;font-size:30px;line-height:1.05}
 #nx{padding-right:10px;text-align:right;font-weight:700;font-size:15px;line-height:1.3}
@@ -56,7 +56,7 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{gap:6px}nav
 .ball.out em{position:absolute;inset:auto 2px 17%;font-style:normal;font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
 #act{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;gap:8px;max-width:760px}#act button{min-height:56px;font-size:17px;padding:4px}
 #msg{background:var(--hit);color:#1a1400;max-width:none;text-align:center;padding:14px 16px}#msg p{margin:0 0 8px;font-weight:900;font-size:20px}#msg div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#msg button{background:#fff;color:#0d1b2e;border-color:#fff}#msg button.main{background:#111;color:#fff;border-color:#111}
-@media(max-width:559px){#table{row-gap:5px;padding:8px 6px 13px}#rack{gap:11px}#info b,#nx b{font-size:26px}#bar{margin-top:6px}.p{padding-bottom:9px}.pips{margin:2px 0 1px}}
+@media(max-width:559px){#table{row-gap:5px;padding:8px 6px 13px}#rack{gap:11px}#info b,#nx b{font-size:26px}#bar{margin-top:6px}.p{padding-bottom:9px}.pips{margin:2px 0 1px}.many{font-size:13px;gap:3px;letter-spacing:-.04em}.many i{width:11px;height:11px}}
 @media(max-width:400px){#cb{gap:5px;flex-wrap:nowrap}#cb button{padding:4px 7px;font-size:14px;white-space:nowrap}#sec small{font-size:12.5px}.p{padding-inline:13px}.p small{font-size:14px}.p .left{font-size:16px}.p em{margin-left:5px;padding:0 3px}}
 @media(min-width:560px){#rack{--g:8px}.ball.out em{font-size:16px}}
 @media(min-width:900px){.p{padding:14px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-content:start}.p>*{grid-column:1}.p .nm{grid-column:1/-1}.p .row{grid-column:2;grid-row:2/span 4;align-self:center}.p .sc{font-size:clamp(130px,16vw,210px);line-height:.85}.p .sc.d3{font-size:clamp(105px,13vw,180px);line-height:1}.p .left{font-size:20px}.pips{font-size:17px}.pips i{width:17px;height:17px}.p .rk{font-size:18px}.p .rk b{font-size:30px}.p small{font-size:17px}#sec{font-size:64px}#clk{padding-block:6px 8px;grid-template-columns:165px minmax(0,1fr) auto}#sec{line-height:.95}#sec small{white-space:nowrap}#sec br{display:none}#clk #cb{grid-column:auto;margin:0}#cgo{min-height:60px}#clk.off{grid-template-columns:1fr auto}#table{grid-template-columns:110px minmax(0,1fr) 110px;padding-block:10px 14px}#rack{--g:12px;--d:min(calc((100vw - 240px - 7*var(--g))/8),96px);grid-column:2;grid-row:1}#nx{grid-column:3}}
@@ -166,9 +166,10 @@ function calc(m){
   m.ev=ev;return s;
 }
 const P=(...b)=>b.map(b=>({t:'pot',b})),M={t:'miss'},N={t:'next'};
-const sample=()=>({sample:true,at:Date.now(),n:['鈴木 太郎','佐藤 花子'],mode:'set',t:[61,61],r:[5,5],first:0,brk:'win',ev:[...P(1,2,3),M,...P(4,5),M,...P(6,7,8),M,...P(9,10),M,...P(11,12,13),N,...P(1,2),M,...P(3,4,5,6,7,8,9),M,...P(10),M,...P(11,12),N,...P(1,2,3),M,...P(4,5,6),M,...P(7),{t:'foul'},...P(8)]});
+const sample=()=>({sample:true,at:Date.now(),n:['鈴木 太郎','佐藤 花子'],mode:'total',t:[120,120],r:[5,5],first:0,brk:'win',ev:[...P(1,2,3),M,...P(4,5,6),M,...P(7,8),{t:'foul'},...P(9,10),M,...P(11)]});
 const C=window.CLUB,can=k=>!C||C.can(k);
-let m=load('match',null)||sample(),S,hist=C?[]:load('hist',[]),cfg=load('cfg',{mode:'total',n:['',''],set:[61,61],total:[120,120],r:[5,5],first:0,brk:'win'});
+let m=load('match',null),S,hist=C?[]:load('hist',[]),cfg=load('cfg',{mode:'total',n:['',''],set:[61,61],total:[120,120],r:[5,5],first:0,brk:'win'});
+if(!m||m.sample)m=sample();
 
 const go=v=>{for(const x of['play','setup','log','mem','rank','conf'])$(x).hidden=x!==v;for(const[b,x]of[['goPlay','play'],['goNew','setup'],['goMem','mem'],['goLog','log'],['goRank','rank'],['goConf','conf']])$(b).setAttribute('aria-pressed',x===v);v==='rank'&&rank();v==='conf'&&confForm();v==='mem'&&mems();$('note').hidden=v!=='play';v==='setup'&&form();v==='log'&&logs();v!=='play'&&end&&stop();scrollTo(0,0)};
 function ask(t,opts){const d=$('dlg');d.innerHTML=`<div role="dialog" aria-modal="true"><p>${esc(t)}</p>${opts.map((o,i)=>`<button data-i="${i}" ${o[2]?'class="main"':''}>${esc(o[0])}</button>`).join('')}</div>`;d.hidden=false;d.onchange=d.oninput=null;d.onclick=e=>{const b=e.target.closest('button');if(b||e.target===d){d.hidden=true;b&&opts[b.dataset.i][1]?.()}};d.querySelector('button').focus()}
@@ -177,7 +178,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)$('dlg').cl
 const add=e=>{e.at=Date.now();m.ev.push(e);draw();reset()};
 
 /* ショットクロック：球が全部止まったら「スタート」を押す。球・ミス・ファールを入力すると満タンに戻って待機する */
-let ck={on:true,sec:40,call:30,ext:30,cnt:1,per:'rack',snd:true,...load('clock',{})},left=ck.sec*1000,total=left,end=0,callAt=-1,ex=0,ac,unlocked;
+let ck={on:true,sec:40,call:30,ext:30,snd:true,...load('clock',{})},left=ck.sec*1000,total=left,end=0,callAt=-1,ex=0,ac,unlocked;
 const rem=()=>end?Math.max(0,end-Date.now()):left;
 const beep=(f,d)=>{if(!ck.snd||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
 addEventListener('pointerdown',()=>{try{ac??=new AudioContext();ac.state==='suspended'&&ac.resume();if(!unlocked){unlocked=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch{}});
@@ -192,7 +193,9 @@ function extend(){
 }
 const stop=()=>{left=rem();end=0;tick()},run=()=>{if(ck.on&&S.st==='play'&&left>0)end=Date.now()+left;tick()};
 function reset(){end=0;left=total=ck.sec*1000;ex=0;callAt=ck.call>0&&ck.call<ck.sec?ck.sec-ck.call:-1;tick()}
-const ek=(p=S.turn)=>(ck.per==='rack'?S.rack:'m')+'-'+p,extLeft=p=>Math.max(0,ck.cnt-(m.ext?.[ek(p)]||0));
+/* エクステンションの回数は、その選手の持ち点で決まる（1試合を通しての回数）。表にない点数とラック先取は、なし */
+const EXT={120:2,180:3,240:4,300:5},extMax=(p=S.turn)=>m.mode==='total'&&EXT[m.t[p]]||0;
+const ek=(p=S.turn)=>'m-'+p,extLeft=(p=S.turn)=>Math.max(0,extMax(p)-(m.ext?.[ek(p)]||0));
 /* ゲージ：1秒1目盛り。残り20秒で黄、10秒で赤（合計90秒を超えるときは1目盛りを数秒にまとめる） */
 let gk='';
 function gauge(n){const T=Math.ceil(total/1000),u=Math.ceil(T/90),c=Math.ceil(T/u),on=Math.ceil(n/u),k=c+'/'+on+'/'+n,b=$('bar');if(k===gk)return;gk=k;
@@ -206,8 +209,8 @@ function tick(){
   $('cno').hidden=!ex||!ck.on;
   gauge(n);
   $('cgo').textContent=end?'ストップ':t<total&&t?'再開':'スタート';$('cgo').classList.toggle('run',!!end);$('cgo').disabled=S.st!=='play'||!t;$('crs').disabled=S.st!=='play';
-const x=extLeft(),e=$('cex');e.hidden=!ck.cnt||!ck.ext;e.disabled=S.st!=='play'||!x;e.className='co'+(!t&&x?' main':'');e.textContent=x?`エクステンション＋${ck.ext}秒`:'エクステンション なし';
-  $('cset2').textContent=ck.on?`${ck.sec}秒、エクステンション${ck.ext&&ck.cnt?`${ck.ext}秒×${ck.cnt}回`:'なし'}（変更）`:'使わない（変更）';
+const x=extLeft(),e=$('cex');e.hidden=!extMax();e.disabled=S.st!=='play'||!x;e.className='co'+(!t&&x?' main':'');e.textContent=x?`エクステンション＋${ck.ext}秒`:'エクステンション なし';
+  $('cset2').textContent=ck.on?`${ck.sec}秒、エクステンション1回${ck.ext}秒（変更）`:'使わない（変更）';
 }
 setInterval(()=>end&&tick(),100);
 $('cgo').onclick=()=>end?stop():run();$('crs').onclick=()=>reset();
@@ -215,16 +218,16 @@ $('cex').onclick=()=>{const up=!rem();extend();up?run():tick()};
 $('cno').onclick=()=>{m.ext[ek()]--;m.xl?.splice(m.xl.findLastIndex(x=>x.x.startsWith('エクステンション')),1);draw();save('match',m);ex=0;end=left=0;try{speechSynthesis.cancel()}catch{}tick()};
 /* 設定の中身。試合中の「設定」（小窓）と「設定」タブの両方で使う */
 function clockForm(box,wrap,close){
-  const u=k=>k==='cnt'?1:5,pre=(k,a,t)=>`<div class="seg">${a.map(v=>`<button data-w="${k},${v}" aria-pressed="${ck[k]===v}">${v}${t}</button>`).join('')}</div>`;
+  const u=()=>5,pre=(k,a,t)=>`<div class="seg">${a.map(v=>`<button data-w="${k},${v}" aria-pressed="${ck[k]===v}">${v}${t}</button>`).join('')}</div>`;
   const st=(k,l,h='')=>`<label for="${box.id}_${k}">${l}</label><div class="step"><button data-c="${k},-${u(k)}" aria-label="${l}を減らす">−</button><input id="${box.id}_${k}" data-k="${k}" inputmode="numeric" value="${ck[k]}"><button data-c="${k},${u(k)}" aria-label="${l}を増やす">＋</button></div>${h}`;
   const on=(a,b,v)=>`<div class="seg"><button data-o="1" aria-pressed="${v}">${a}</button><button data-o="0" aria-pressed="${!v}">${b}</button></div>`;
-  const show=()=>{box.innerHTML=wrap(`<div class="box"><p>ショットクロック</p>${on('使う','使わない',ck.on)}${ck.on?st('sec','1ショットの時間（秒）',pre('sec',[30,40,45,60],'秒'))+st('call','経過コール（秒、0でなし）')+`<button data-n aria-pressed="${ck.snd}">音声コール ${ck.snd?'あり':'なし'}</button>`:''}</div>${ck.on?`<div class="box"><p>エクステンション</p>${st('cnt','1人あたりの回数（0でなし）',pre('cnt',[0,1,2,3],'回'))}${ck.cnt?`<div class="seg"><button data-p="rack" aria-pressed="${ck.per==='rack'}">1ラックごと</button><button data-p="match" aria-pressed="${ck.per==='match'}">1試合を通して</button></div>${st('ext','1回の時間（秒）',pre('ext',[20,30,40,60],'秒'))}`:''}</div>`:''}`)};
+  const show=()=>{box.innerHTML=wrap(`<div class="box"><p>ショットクロック</p>${on('使う','使わない',ck.on)}${ck.on?st('sec','1ショットの時間（秒）',pre('sec',[30,40,45,60],'秒'))+st('call','経過コール（秒、0でなし）')+`<button data-n aria-pressed="${ck.snd}">音声コール ${ck.snd?'あり':'なし'}</button>`:''}</div>${ck.on?`<div class="box"><p>エクステンション</p><div class="xt">${Object.entries(EXT).map(([t,n])=>`<span>${t}点<b>${n}回</b></span>`).join('')}</div><span class="hint" style="margin:0">回数は持ち点で決まり、1試合を通しての回数です。ほかの点数とラック先取では使えません。</span>${st('ext','1回の時間（秒）',pre('ext',[20,30,40,60],'秒'))}</div>`:''}`)};
   const keep=()=>{save('clock',ck);show();if(!close){draw();reset()}};
-  const set=(k,v)=>{ck[k]=Math.min(k==='cnt'?20:300,Math.max(k==='cnt'||k==='call'?0:5,Math.round(v)||0));keep()};
+  const set=(k,v)=>{ck[k]=Math.min(300,Math.max(k==='call'?0:5,Math.round(v)||0));keep()};
   show();
   box.onchange=e=>e.target.dataset.k&&set(e.target.dataset.k,+e.target.value.normalize('NFKC'));
   box.onclick=e=>{if(close&&e.target===box)return close();const b=e.target.closest('button');if(!b)return;const q=b.dataset;
-    if('x'in q)close();else if(q.o){ck.on=q.o==='1';keep()}else if('n'in q){ck.snd=!ck.snd;keep()}else if(q.p){ck.per=q.p;keep()}else if(q.w){const[k,v]=q.w.split(',');set(k,+v)}else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
+    if('x'in q)close();else if(q.o){ck.on=q.o==='1';keep()}else if('n'in q){ck.snd=!ck.snd;keep()}else if(q.w){const[k,v]=q.w.split(',');set(k,+v)}else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
 }
 const confForm=()=>clockForm($('cf'),h=>h);
 function clockSet(){
@@ -242,7 +245,7 @@ function draw(){
   const same=m.t[0]===m.t[1],rs=m.r[0]===m.r[1];
   $('note').innerHTML=`<b>${m.mode==='set'?(same&&rs?`1ラック${m.t[0]}点・${m.r[0]}ラック先取`:`ハンデ戦 ${same?m.t[0]:m.t.join('対')}点・${rs?m.r[0]:m.r.join('対')}ラック先取`):same?`${m.t[0]}点先取ゲーム`:`ハンデ戦 ${m.t[0]}点・${m.t[1]}点先取`}</b>${m.sample?'<span>見本の試合です。自由に触って試せます。</span>':''}`;
   [0,1].forEach(p=>{const on=S.turn===p&&S.st!=='over',x=extLeft(p);$('p'+p).className='p'+(on?' on':'');
-    $('p'+p).innerHTML=`<span class="nm"><span>${esc(nm[p])}</span>${S.breaker===p?'<em>ブレイク</em>':''}</span><span class="row"><span class="sc num${S.score[p]>99?' d3':''}">${S.score[p]}</span></span><span class="left num">あと ${Math.max(0,m.t[p]-S.score[p])}点<span class="rk">${m.mode==='set'?`<b>${S.racks[p]}</b>/${m.r[p]}ラック`:`/ ${m.t[p]}点`}</span></span>${ck.on&&ck.ext&&ck.cnt?`<span class="pips">エクステンション${x>5?`<b>×${x}</b>`:x?'<i></i>'.repeat(x):'<b>0</b>'}</span>`:''}<small>${play&&on?plan(p):''}</small><small>${S.cf[p]?`連続ファール ${S.cf[p]}回`:on&&S.run?`この回 ${S.run}点`:''}</small>`});
+    $('p'+p).innerHTML=`<span class="nm"><span>${esc(nm[p])}</span>${S.breaker===p?'<em>ブレイク</em>':''}</span><span class="row"><span class="sc num${S.score[p]>99?' d3':''}">${S.score[p]}</span></span><span class="left num">あと ${Math.max(0,m.t[p]-S.score[p])}点<span class="rk">${m.mode==='set'?`<b>${S.racks[p]}</b>/${m.r[p]}ラック`:`/ ${m.t[p]}点`}</span></span>${ck.on&&extMax(p)?`<span class="pips${extMax(p)>3?' many':''}">エクステンション${x?'<i></i>'.repeat(x):'<b>0</b>'}</span>`:''}<small>${play&&on?plan(p):''}</small><small>${S.cf[p]?`連続ファール ${S.cf[p]}回`:on&&S.run?`この回 ${S.run}点`:''}</small>`});
   const left=[...Array(15)].map((_,i)=>i+1).filter(b=>!(b in S.pot)),low=left[0];
   $('info').innerHTML=`第${S.rack}ラック<b>${left.reduce((a,b)=>a+b,0)}点</b>台の残り`;
   $('nx').innerHTML=low?`ねらい球<b>${low}番</b>残り${left.length}球`:'';
@@ -276,12 +279,12 @@ $('msg').onclick=e=>{const b=e.target.closest('button'),a=b?.dataset.a;if(!a)ret
   else add({t:'award',p:+a})};
 
 /* 設定 */
-const Q={set:[41,51,61],total:[120,180,240,360]};
+const Q={set:[41,51,61],total:[120,180,240,300]};
 const isMan=p=>!!cfg.man?.[p]||!Q.total.includes(cfg.total[p]);
 function form(){
   $('n0').value=cfg.n[0];$('n1').value=cfg.n[1];const T=cfg[cfg.mode];[0,1].forEach(p=>{$('t'+p).value=T[p];$('r'+p).value=cfg.r[p];$('q'+p).className='seg'+(cfg.mode==='total'?' q4':'');$('q'+p).innerHTML=Q[cfg.mode].map(v=>`<button data-q="${p},${v}" aria-pressed="${T[p]===v}">${v}</button>`).join('')+(cfg.mode==='total'?`<button data-m="${p}" aria-pressed="${isMan(p)}">手入力</button>`:'');$('t'+p).parentNode.style.visibility=cfg.mode==='set'||isMan(p)?'':'hidden'});$('man').hidden=cfg.mode==='total'&&!isMan(0)&&!isMan(1);
   $('rf').hidden=cfg.mode!=='set';$('tl').textContent=cfg.mode==='set'?'1ラックの上がり点（ハンデ）':'上がりまでの持ち点（ハンデ）';
-  $('th').textContent=cfg.mode==='set'?'数字の欄を押すと手打ちできます（1〜120点）。1ラックは全部で120点なので、同じ条件なら過半数の61点が目安です。':'ほかの点数にするときは「手入力」を押してください（1〜999点）。15球なくなったら、得点はそのままで次のラックに続きます。';
+  $('th').textContent=cfg.mode==='set'?'数字の欄を押すと手打ちできます（1〜120点）。1ラックは全部で120点なので、同じ条件なら過半数の61点が目安です。':'エクステンションは120点で2回、180点で3回、240点で4回、300点で5回です。手入力の点数では使えません。';
   document.querySelectorAll('[data-k] button').forEach(b=>b.setAttribute('aria-pressed',String(cfg[b.parentNode.dataset.k])===b.dataset.v));
   save('cfg',cfg);
 }
