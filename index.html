@@ -132,7 +132,7 @@ article{border-top:2px solid var(--ink);padding:12px 0 16px}article p{margin:2px
 <section id="log" hidden></section>
 <section id="mem" hidden></section>
 <section id="rank" hidden></section>
-<section id="conf" hidden><h2>設定</h2><div id="cf"></div><p class="hint">変えるとすぐに保存され、この端末の次のショットから使われます。設定は端末ごとです。</p><p class="hint">コールの声：HTS Voice "Mei"（名古屋工業大学 MMDAgent、CC BY 3.0）</p></section>
+<section id="conf" hidden><h2>設定</h2><div id="cf"></div><p class="hint">変えるとすぐに保存され、この端末の次のショットから使われます。設定は端末ごとです。</p><p class="hint">コールの声：Kokoro-82M（Apache 2.0）、学習音声 Koniwa（CC BY 3.0）</p></section>
 <div id="dlg" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -195,14 +195,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)$('dlg').cl
 const add=e=>{e.at=Date.now();m.ev.push(e);draw();reset()};
 
 /* ショットクロック：球が全部止まったら「スタート」を押す。球・ミス・ファールを入力すると満タンに戻って待機する */
-let ck={on:true,sec:40,call:30,ext:30,snd:true,...load('clock',{})},left=ck.sec*1000,total=left,end=0,callAt=-1,ex=0,ac,unlocked;
+let ck={on:true,sec:40,call:30,ext:30,snd:true,vo:'f1',...load('clock',{})},left=ck.sec*1000,total=left,end=0,callAt=-1,ex=0,ac,unlocked;
 const rem=()=>end?Math.max(0,end-Date.now()):left;
 const beep=(f,d)=>{if(!ck.snd||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
 /* コールの声は voice/ の音声ファイルを鳴らす（端末の読み上げ機能に頼らない）。
    ブラウザは指で触った瞬間にしか音を出せるようにできないので、触るたびに音の準備をやり直す */
 const raw={},buf={};
+const VO=[['f1','女性1'],['f2','女性2'],['f3','女性3'],['m1','男性']];
 const clip=k=>raw[k]??=fetch('voice/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete raw[k]});
-const deco=async k=>{if(buf[k]||!ac)return buf[k];const b=await clip(k);if(b)buf[k]=await new Promise((ok,ng)=>{const p=ac.decodeAudioData(b.slice(0),ok,ng);p?.catch?.(()=>{})});return buf[k]};
+const deco=async n=>{const k=ck.vo+'/'+n;if(buf[k]||!ac)return buf[k];const b=await clip(k);if(b)buf[k]=await new Promise((ok,ng)=>{const p=ac.decodeAudioData(b.slice(0),ok,ng);p?.catch?.(()=>{})});return buf[k]};
 const warm=()=>{for(const k of['s'+ck.call,'e1','e2','e3','e4','e5','up'])if(!/^s/.test(k)||ck.call)deco(k).catch(()=>{})};
 function wake(){
   if(!ck.snd)return;
@@ -228,7 +229,7 @@ function extend(){
   const k=ek(),x=ck.ext*1000,up=!rem();if(!extLeft())return;
   (m.ext??={})[k]=(m.ext[k]||0)+1;save('match',m);ex=m.ext[k];note(S.turn,`エクステンション${ex}回目`);save('match',m);draw();
   if(up){left=total=x;end=Date.now()+x;callAt=-1}else{total=Math.max(total,rem()+x);end?end+=x:left+=x;if(callAt>0)callAt+=ck.ext}
-  say('e'+ex,'エクステンション、'+(NUM[ex]||ex),660,.6);
+  say('e'+ex,'エクステンション'+(NUM[ex]||ex),660,.6);
 }
 const stop=()=>{left=rem();end=0;tick()},run=()=>{if(ck.on&&S.st==='play'&&left>0){end=Date.now()+left;awake(true);warm()}tick()};
 function reset(){end=0;left=total=ck.sec*1000;ex=0;callAt=ck.call>0&&ck.call<ck.sec?ck.sec-ck.call:-1;tick()}
@@ -260,13 +261,13 @@ function clockForm(box,wrap,close){
   const u=()=>5,pre=(k,a,t)=>`<div class="seg">${a.map(v=>`<button data-w="${k},${v}" aria-pressed="${ck[k]===v}">${v}${t}</button>`).join('')}</div>`;
   const st=(k,l,h='')=>`<label for="${box.id}_${k}">${l}</label><div class="step"><button data-c="${k},-${u(k)}" aria-label="${l}を減らす">−</button><input id="${box.id}_${k}" data-k="${k}" inputmode="numeric" value="${ck[k]}"><button data-c="${k},${u(k)}" aria-label="${l}を増やす">＋</button></div>${h}`;
   const on=(a,b,v)=>`<div class="seg"><button data-o="1" aria-pressed="${v}">${a}</button><button data-o="0" aria-pressed="${!v}">${b}</button></div>`;
-  const show=()=>{box.innerHTML=wrap(`<div class="box"><p>ショットクロック</p>${on('使う','使わない',ck.on)}${ck.on?st('sec','1ショットの時間（秒）',pre('sec',[30,40,45,60],'秒'))+st('call','経過コール（秒、0でなし）')+`<button data-n aria-pressed="${ck.snd}">音声コール ${ck.snd?'あり':'なし'}</button>${ck.snd?'<button data-try>声を試す</button><span class="hint" data-res style="margin:0"></span>':''}`:''}</div>${ck.on?`<div class="box"><p>エクステンション</p><div class="xt">${Object.entries(EXT).map(([t,n])=>`<span>${t}点<b>${n}回</b></span>`).join('')}</div><span class="hint" style="margin:0">回数は持ち点で決まり、1試合を通しての回数です。ほかの点数とラック先取では使えません。</span>${st('ext','1回の時間（秒）',pre('ext',[20,30,40,60],'秒'))}</div>`:''}`)};
+  const show=()=>{box.innerHTML=wrap(`<div class="box"><p>ショットクロック</p>${on('使う','使わない',ck.on)}${ck.on?st('sec','1ショットの時間（秒）',pre('sec',[30,40,45,60],'秒'))+st('call','経過コール（秒、0でなし）')+`<button data-n aria-pressed="${ck.snd}">音声コール ${ck.snd?'あり':'なし'}</button>${ck.snd?`<span class="hint" style="margin:0">声の種類（押すと聞けます）</span><div class="seg">${VO.map(([v,l])=>`<button data-vo="${v}" aria-pressed="${ck.vo===v}">${l}</button>`).join('')}</div><span class="hint" data-res style="margin:0"></span>`:''}`:''}</div>${ck.on?`<div class="box"><p>エクステンション</p><div class="xt">${Object.entries(EXT).map(([t,n])=>`<span>${t}点<b>${n}回</b></span>`).join('')}</div><span class="hint" style="margin:0">回数は持ち点で決まり、1試合を通しての回数です。ほかの点数とラック先取では使えません。</span>${st('ext','1回の時間（秒）',pre('ext',[20,30,40,60],'秒'))}</div>`:''}`)};
   const keep=()=>{save('clock',ck);show();if(!close){draw();reset()}};
   const set=(k,v)=>{ck[k]=Math.min(300,Math.max(k==='call'?0:5,Math.round(v)||0));keep()};
   show();
   box.onchange=e=>e.target.dataset.k&&set(e.target.dataset.k,+e.target.value.normalize('NFKC'));
   box.onclick=e=>{if(close&&e.target===box)return close();const b=e.target.closest('button');if(!b)return;const q=b.dataset;
-    if('try'in q){wake();const o=box.querySelector('[data-res]');o.textContent='鳴らしています…';say('s'+(ck.call||30),(ck.call||30)+'秒').then(z=>{o.textContent=z==='wait'?'音の準備ができていません。もう一度押してください。':'鳴らしました。聞こえないときは、端末の音量とマナーモード、イヤホンやBluetoothの接続を見てください。'})}else if('x'in q)close();else if(q.o){ck.on=q.o==='1';keep()}else if('n'in q){ck.snd=!ck.snd;keep()}else if(q.w){const[k,v]=q.w.split(',');set(k,+v)}else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
+    if(q.vo){ck.vo=q.vo;save('clock',ck);show();wake();warm();const o=box.querySelector('[data-res]'),me=ck.vo;o.textContent='鳴らしています…';say('s'+(ck.call||30),(ck.call||30)+'秒').then(z=>{o.textContent=z==='wait'?'音の準備ができていません。もう一度押してください。':'聞こえないときは、端末の音量とマナーモード、イヤホンやBluetoothの接続を見てください。';setTimeout(()=>ck.vo===me&&!end&&say('e1','エクステンションワン'),1300)})}else if('x'in q)close();else if(q.o){ck.on=q.o==='1';keep()}else if('n'in q){ck.snd=!ck.snd;keep()}else if(q.w){const[k,v]=q.w.split(',');set(k,+v)}else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
 }
 const confForm=()=>clockForm($('cf'),h=>h);
 function clockSet(){
