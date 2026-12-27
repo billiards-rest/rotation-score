@@ -203,7 +203,7 @@ const beep=(f,d)=>{if(!ck.snd||!ac)return;try{const o=ac.createOscillator(),g=ac
    ブラウザは指で触った瞬間にしか音を出せるようにできないので、触るたびに音の準備をやり直す */
 const raw={},buf={};
 const VO=[['f1','女性1'],['f2','女性2'],['f3','女性3'],['m1','男性']];
-const clip=k=>raw[k]??=fetch('voice/'+k+'.mp3?v=3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete raw[k]});
+const clip=k=>raw[k]??=fetch('voice/'+k+'.mp3?v=4').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete raw[k]});
 const deco=async n=>{const k=ck.vo+'/'+n;if(buf[k]||!ac)return buf[k];const b=await clip(k);if(b)buf[k]=await new Promise((ok,ng)=>{const p=ac.decodeAudioData(b.slice(0),ok,ng);p?.catch?.(()=>{})});return buf[k]};
 const warm=()=>{for(const k of['s'+ck.call,'e1','e2','e3','e4','e5','up'])if(!/^s/.test(k)||ck.call)deco(k).catch(()=>{})};
 function wake(){
@@ -214,7 +214,7 @@ function wake(){
 }
 for(const e of['touchend','click'])addEventListener(e,wake,{capture:true,passive:true});
 let src,utt;
-function speak(t,f,d){try{const v=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(speechSynthesis.speaking)speechSynthesis.cancel();utt=new SpeechSynthesisUtterance(t);utt.lang='ja-JP';if(v)utt.voice=v;speechSynthesis.speak(utt)}catch{beep(f,d)}}
+function speak(t,f,d){try{const en=/^[A-Z]/.test(t),v=speechSynthesis.getVoices().find(v=>(en?/^en/i:/^ja/i).test(v.lang));if(speechSynthesis.speaking)speechSynthesis.cancel();utt=new SpeechSynthesisUtterance(t);utt.lang=en?'en-US':'ja-JP';if(v)utt.voice=v;speechSynthesis.speak(utt)}catch{beep(f,d)}}
 /* k＝音声ファイル名、t＝ファイルがないとき（5秒刻み以外）に端末の読み上げで言うことば */
 async function say(k,t,f=880,d=.15){
   if(!ck.snd)return'off';
@@ -225,12 +225,12 @@ async function say(k,t,f=880,d=.15){
 let lock;
 async function awake(on){try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){const l=lock;lock=null;l.release()}}catch{lock=null}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&end)awake(true)});
-const NUM=['','ワン','ツー','スリー','フォー','ファイブ'];
+const NUM=['','one','two','three','four','five'];
 function extend(){
   const k=ek(),x=ck.ext*1000,up=!rem();if(!extLeft())return;
   (m.ext??={})[k]=(m.ext[k]||0)+1;save('match',m);ex=m.ext[k];note(S.turn,`エクステンション${ex}回目`);save('match',m);draw();
   if(up){left=total=x;end=Date.now()+x;callAt=-1}else{total=Math.max(total,rem()+x);end?end+=x:left+=x;if(callAt>0)callAt+=ck.ext}
-  say('e'+ex,'エクステンション'+(NUM[ex]||ex),660,.6);
+  say('e'+ex,'Extension '+(NUM[ex]||ex),660,.6);
 }
 const stop=()=>{left=rem();end=0;tick()},run=()=>{if(ck.on&&S.st==='play'&&left>0){end=Date.now()+left;awake(true);warm()}tick()};
 function reset(){end=0;left=total=ck.sec*1000;ex=0;callAt=ck.call>0&&ck.call<ck.sec?ck.sec-ck.call:-1;tick()}
@@ -242,7 +242,7 @@ let gk='';
 function gauge(n){const T=Math.ceil(total/1000),u=Math.ceil(T/90),c=Math.ceil(T/u),on=Math.ceil(n/u),k=c+'/'+on+'/'+n,b=$('bar');if(k===gk)return;gk=k;
   if(b.children.length!==c)b.innerHTML='<i></i>'.repeat(c);[...b.children].forEach((e,i)=>e.classList.toggle('on',i>=c-on));b.className=n<=10?'r':n<=20?'y':'g'}
 function tick(){
-  if(end&&!rem()){left=0;end=0;if(ck.ext&&extLeft())extend();else say('up','タイムアップ',440,.9)}
+  if(end&&!rem()){left=0;end=0;if(ck.ext&&extLeft())extend();else say('up',"Time's up",440,.9)}
   const t=rem(),n=Math.ceil(t/1000),c=$('clk');
   if(end&&n<=callAt){callAt=-1;say('s'+ck.call,ck.call+'秒')}
   c.className=!ck.on?'off':!t?'up':n<=10&&n*1000<total?'warn':'';
@@ -268,7 +268,7 @@ function clockForm(box,wrap,close){
   show();
   box.onchange=e=>e.target.dataset.k&&set(e.target.dataset.k,+e.target.value.normalize('NFKC'));
   box.onclick=e=>{if(close&&e.target===box)return close();const b=e.target.closest('button');if(!b)return;const q=b.dataset;
-    if(q.vo){ck.vo=q.vo;save('clock',ck);show();wake();warm();const o=box.querySelector('[data-res]'),me=ck.vo;o.textContent='鳴らしています…';say('s'+(ck.call||30),(ck.call||30)+'秒').then(z=>{o.textContent=z==='wait'?'音の準備ができていません。もう一度押してください。':'聞こえないときは、端末の音量とマナーモード、イヤホンやBluetoothの接続を見てください。';setTimeout(()=>ck.vo===me&&!end&&say('e1','エクステンションワン'),1300)})}else if('x'in q)close();else if(q.o){ck.on=q.o==='1';keep()}else if('n'in q){ck.snd=!ck.snd;keep()}else if(q.w){const[k,v]=q.w.split(',');set(k,+v)}else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
+    if(q.vo){ck.vo=q.vo;save('clock',ck);show();wake();warm();const o=box.querySelector('[data-res]'),me=ck.vo;o.textContent='鳴らしています…';say('s'+(ck.call||30),(ck.call||30)+'秒').then(z=>{o.textContent=z==='wait'?'音の準備ができていません。もう一度押してください。':'聞こえないときは、端末の音量とマナーモード、イヤホンやBluetoothの接続を見てください。';setTimeout(()=>ck.vo===me&&!end&&say('e1','Extension one'),1300)})}else if('x'in q)close();else if(q.o){ck.on=q.o==='1';keep()}else if('n'in q){ck.snd=!ck.snd;keep()}else if(q.w){const[k,v]=q.w.split(',');set(k,+v)}else if(q.c){const[k,v]=q.c.split(',');set(k,ck[k]+ +v)}};
 }
 const confForm=()=>clockForm($('cf'),h=>h);
 function clockSet(){
@@ -386,21 +386,21 @@ $('upd').onclick=async()=>{const b=$('upd');b.disabled=true;b.textContent='更�
 /* 音声テスト：試合で流れるコールを1つずつ、または試合の順番で聞く */
 let vrun=0;
 function vstop(){vrun++;try{src?.stop()}catch{}}
-const VE=NUM.slice(1).map((w,i)=>['e'+(i+1),'エクステンション'+w]);
+const VE=NUM.slice(1).map((w,i)=>['e'+(i+1),'Extension '+w]);
 function vtest(){
   const c=ck.call||30,B=(k,l)=>`<button data-k="${k}">${l}</button>`,no=!ck.snd;
   $('vt').innerHTML=`<button id="vback">← 設定に戻る</button><h2>音声テスト</h2>${no?'<p>音声コールが「なし」になっています。</p><button class="main" id="von" style="width:100%">音声コールを「あり」にする</button>':`
   <h3 style="margin-top:6px">声の種類</h3><div class="seg">${VO.map(([v,l])=>`<button data-vo="${v}" aria-pressed="${ck.vo===v}">${l}</button>`).join('')}</div>
   <p class="hint" id="vres" role="status">ボタンを押すと、選んだ声で鳴ります。</p>
-  <h3>試合の流れで聞く</h3><button class="main" data-k="s${c},e1,e2,up" style="width:100%;min-height:56px">${c}秒 → ワン → ツー → タイムアップ</button>
+  <h3>試合の流れで聞く</h3><button class="main" data-k="s${c},e1,e2,up" style="width:100%;min-height:56px">${c}秒 → one → two → Time's up</button>
   <h3>エクステンション</h3><div class="l">${VE.map(([k,l])=>B(k,l)).join('')}</div>
-  <h3>時間切れ</h3><div class="l">${B('up','タイムアップ')}</div>
+  <h3>時間切れ</h3><div class="l">${B('up',"Time's up")}</div>
   <h3>秒数</h3><div class="g">${Array.from({length:11},(_,i)=>10+i*5).map(n=>B('s'+n,n+'秒')).join('')}</div>`}`;
 }
 async function vplay(b){
   vstop();const me=vrun,o=$('vres');$('vt').querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');wake();let z='ok';
   for(const k of b.dataset.k.split(',')){
-    const t=k==='up'?'タイムアップ':k[0]==='s'?k.slice(1)+'秒':VE[k[1]-1][1];o.textContent='「'+t+'」を鳴らしています';
+    const t=k==='up'?"Time's up":k[0]==='s'?k.slice(1)+'秒':VE[k[1]-1][1];o.textContent='「'+t+'」を鳴らしています';
     z=await say(k,t);if(me!==vrun)return;await new Promise(r=>setTimeout(r,((buf[ck.vo+'/'+k]?.duration||1.2)+.45)*1000));if(me!==vrun)return}
   b.classList.remove('on');o.textContent=z==='wait'?'音の準備ができていません。もう一度押してください。':'聞こえないときは、端末の音量とマナーモード、イヤホンやBluetoothの接続を見てください。';
 }
